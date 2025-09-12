@@ -72,34 +72,34 @@ export default function InstrumentPage({ params }: InstrumentPageProps) {
         {/* Instrument Details */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
           {/* Overview */}
-          <div className="lg:col-span-1">
+          {/* <div className="lg:col-span-1">
             <h3 className="text-2xl font-bold text-theme mb-4">
               {t('instruments.overview')}
             </h3>
             <p className="text-theme/70 leading-relaxed">
               {language === 'en' ? instrument.overviewEn : instrument.overviewMn}
             </p>
-          </div>
+          </div> */}
 
           {/* Unique Features */}
-          <div className="lg:col-span-1">
+          {/* <div className="lg:col-span-1">
             <h3 className="text-2xl font-bold text-theme mb-4">
               {t('instruments.uniqueFeatures')}
             </h3>
             <p className="text-theme/70 leading-relaxed">
               {language === 'en' ? instrument.uniqueFeaturesEn : instrument.uniqueFeaturesMn}
             </p>
-          </div>
+          </div> */}
 
           {/* Origin & History */}
-          <div className="lg:col-span-1">
+          {/* <div className="lg:col-span-1">
             <h3 className="text-2xl font-bold text-theme mb-4">
               {t('instruments.originHistory')}
             </h3>
             <p className="text-theme/70 leading-relaxed">
               {language === 'en' ? instrument.originHistoryEn : instrument.originHistoryMn}
             </p>
-          </div>
+          </div> */}
         </div>
 
         {/* Related Instruments */}

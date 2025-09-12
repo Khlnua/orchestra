@@ -8,45 +8,50 @@ export default function Footer() {
   const { t, language } = useLanguage();
 
   return (
-    <footer className="bg-card text-theme">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12" suppressHydrationWarning>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+    <footer className="bg-black border-t border-gold/20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16" suppressHydrationWarning>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Logo and Description */}
           <div className="lg:col-span-1">
-            <div className="flex items-center space-x-2 mb-4">
-              <div className="w-8 h-8 bg-burgundy rounded-full flex items-center justify-center">
-                <span className="text-white font-bold text-sm">МО</span>
+            <div className="flex items-center space-x-3 mb-6">
+              <div className="w-12 h-12 bg-gold rounded-full flex items-center justify-center">
+                <span className="text-black font-bold text-lg classic-heading">МО</span>
               </div>
-              <span className="text-xl font-bold text-theme">
-                {language === 'en' ? 'Mongolian Orchestra' : 'Монгол Оркестр'}
-              </span>
+              <div className="flex flex-col">
+                <span className="text-2xl font-bold text-gold classic-heading">
+                  {language === 'en' ? 'Mongolian Orchestra' : 'Монгол Оркестр'}
+                </span>
+                <span className="text-sm text-gold-light/80 classic-text">
+                  National Heritage
+                </span>
+              </div>
             </div>
-            <p className="text-theme/70 mb-6">
+            <p className="text-gold-light/80 mb-8 classic-text leading-relaxed">
               {t('footer.description')}
             </p>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h3 className="text-lg font-semibold mb-4 text-theme">{t('footer.quickLinks')}</h3>
-            <ul className="space-y-2">
+            <h3 className="text-xl font-semibold mb-6 text-gold classic-heading">{t('footer.quickLinks')}</h3>
+            <ul className="space-y-4">
               <li>
-                                  <Link href="/" className="text-theme/70 hover:text-gold transition-colors duration-200">
+                <Link href="/" className="text-gold-light/80 hover:text-gold transition-colors duration-300 classic-text text-lg">
                   {t('navigation.home')}
                 </Link>
               </li>
               <li>
-                                  <Link href="/music-instruments" className="text-theme/70 hover:text-gold transition-colors duration-200">
+                <Link href="/music-instruments" className="text-gold-light/80 hover:text-gold transition-colors duration-300 classic-text text-lg">
                   {t('navigation.instruments')}
                 </Link>
               </li>
               <li>
-                                  <Link href="/concerts" className="text-theme/70 hover:text-gold transition-colors duration-200">
+                <Link href="/concerts" className="text-gold-light/80 hover:text-gold transition-colors duration-300 classic-text text-lg">
                   {t('navigation.concerts')}
                 </Link>
               </li>
               <li>
-                                  <Link href="/about" className="text-theme/70 hover:text-gold transition-colors duration-200">
+                <Link href="/about" className="text-gold-light/80 hover:text-gold transition-colors duration-300 classic-text text-lg">
                   {t('navigation.about')}
                 </Link>
               </li>
@@ -55,62 +60,62 @@ export default function Footer() {
 
           {/* Contact Info */}
           <div>
-            <h3 className="text-lg font-semibold mb-4 text-theme">{t('footer.contact')}</h3>
-            <ul className="space-y-3">
-              <li className="flex items-center text-theme/70">
-                <MapPin className="w-5 h-5 mr-3 text-gold" />
-                <span>{t('footer.address')}</span>
+            <h3 className="text-xl font-semibold mb-6 text-gold classic-heading">{t('footer.contact')}</h3>
+            <ul className="space-y-4">
+              <li className="flex items-center text-gold-light/80">
+                <MapPin className="w-6 h-6 mr-4 text-gold" />
+                <span className="classic-text">{t('footer.address')}</span>
               </li>
-              <li className="flex items-center text-theme/70">
-                <Phone className="w-5 h-5 mr-3 text-gold" />
-                <span>{t('footer.phone')}</span>
+              <li className="flex items-center text-gold-light/80">
+                <Phone className="w-6 h-6 mr-4 text-gold" />
+                <span className="classic-text">{t('footer.phone')}</span>
               </li>
-              <li className="flex items-center text-theme/70">
-                <Mail className="w-5 h-5 mr-3 text-gold" />
-                <span>{t('footer.email')}</span>
+              <li className="flex items-center text-gold-light/80">
+                <Mail className="w-6 h-6 mr-4 text-gold" />
+                <span className="classic-text">{t('footer.email')}</span>
               </li>
             </ul>
           </div>
 
           {/* Social Media */}
           <div>
-            <h3 className="text-lg font-semibold mb-4 text-theme">{t('footer.socialMedia')}</h3>
-            <div className="flex space-x-4">
-                              <a
-                  href="#"
-                  className="text-theme/70 hover:text-gold transition-colors duration-200"
-                  aria-label="Facebook"
-                >
-                  <Facebook className="w-6 h-6" />
-                </a>
-                <a
-                  href="#"
-                  className="text-theme/70 hover:text-gold transition-colors duration-200"
-                  aria-label="Twitter"
-                >
-                  <Twitter className="w-6 h-6" />
-                </a>
-                <a
-                  href="#"
-                  className="text-theme/70 hover:text-gold transition-colors duration-200"
-                  aria-label="Instagram"
-                >
-                  <Instagram className="w-6 h-6" />
-                </a>
-                <a
-                  href="#"
-                  className="text-theme/70 hover:text-gold transition-colors duration-200"
-                  aria-label="YouTube"
-                >
-                  <Youtube className="w-6 h-6" />
-                </a>
+            <h3 className="text-xl font-semibold mb-6 text-gold classic-heading">{t('footer.socialMedia')}</h3>
+            <div className="flex space-x-6">
+              <a
+                href="#"
+                className="text-gold-light/80 hover:text-gold transition-colors duration-300 p-3 border border-gold/30 hover:border-gold rounded-lg"
+                aria-label="Facebook"
+              >
+                <Facebook className="w-6 h-6" />
+              </a>
+              <a
+                href="#"
+                className="text-gold-light/80 hover:text-gold transition-colors duration-300 p-3 border border-gold/30 hover:border-gold rounded-lg"
+                aria-label="Twitter"
+              >
+                <Twitter className="w-6 h-6" />
+              </a>
+              <a
+                href="#"
+                className="text-gold-light/80 hover:text-gold transition-colors duration-300 p-3 border border-gold/30 hover:border-gold rounded-lg"
+                aria-label="Instagram"
+              >
+                <Instagram className="w-6 h-6" />
+              </a>
+              <a
+                href="#"
+                className="text-gold-light/80 hover:text-gold transition-colors duration-300 p-3 border border-gold/30 hover:border-gold rounded-lg"
+                aria-label="YouTube"
+              >
+                <Youtube className="w-6 h-6" />
+              </a>
             </div>
           </div>
         </div>
 
         {/* Bottom Bar */}
-        <div className="border-t border-card mt-8 pt-8 text-center">
-          <p className="text-theme/70">
+        <div className="border-t border-gold/20 mt-12 pt-8 text-center">
+          <p className="text-gold-light/60 classic-text">
             {t('footer.copyright')}
           </p>
         </div>

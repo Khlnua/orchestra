@@ -12,24 +12,24 @@ export default function InstrumentsPreview() {
   const previewInstruments = instruments.slice(0, 3);
 
   return (
-    <section className="py-16 bg-theme">
+    <section className="py-20 bg-black">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" suppressHydrationWarning>
         {/* Section Header */}
-        <div className="text-center mb-12">
-          <h2 className="text-3xl sm:text-4xl font-bold text-theme mb-4">
+        <div className="text-center mb-16">
+          <h2 className="text-4xl sm:text-5xl font-bold text-gold mb-6 classic-heading">
             {t('home.instruments.title')}
           </h2>
-          <p className="text-xl text-theme/70 max-w-3xl mx-auto">
+          <p className="text-xl text-gold-light/90 max-w-4xl mx-auto classic-text leading-relaxed">
             {t('home.instruments.description')}
           </p>
         </div>
 
         {/* Instruments Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 mb-16">
           {previewInstruments.map((instrument) => (
             <div
               key={instrument.id}
-              className="group bg-card border-card rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2"
+              className="group bg-card border border-gold/20 rounded-lg shadow-2xl overflow-hidden hover:shadow-gold/20 transition-all duration-300 transform hover:-translate-y-2 hover:border-gold/40"
             >
               <div className="relative h-48">
                 <img

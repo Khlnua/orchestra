@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { aboutImages } from '@/data/about-images';
 import { useLanguage } from '@/contexts/language-context';
@@ -25,19 +26,21 @@ export default function AboutSection() {
     setCurrentImageIndex((prev) => (prev - 1 + aboutImages.length) % aboutImages.length);
   };
 
+  const {push} = useRouter();
+
   return (
-    <section className="py-16 bg-theme">
+    <section className="py-20 bg-black">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" suppressHydrationWarning>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           {/* Text Content */}
           <div>
-            <h2 className="text-3xl font-bold text-theme mb-6">
+            <h2 className="text-4xl font-bold text-gold mb-8 classic-heading">
               {t('home.about.title')}
             </h2>
-            <p className="text-lg text-theme/70 mb-8 leading-relaxed">
+            <p className="text-xl text-gold-light/90 mb-10 leading-relaxed classic-text">
               {t('home.about.description')}
             </p>
-            <button className="inline-flex items-center justify-center px-8 py-3 bg-burgundy hover:bg-burgundy/90 text-white font-semibold rounded-lg transition-colors duration-200">
+            <button onClick={() => push('/about')} className="inline-flex items-center justify-center px-10 py-4 bg-gold hover:bg-gold-light text-black font-semibold rounded-lg transition-all duration-300 transform hover:scale-105 shadow-lg classic-text text-lg border-2 border-gold-dark hover:border-gold">
               {t('home.about.readMore')}
             </button>
           </div>
