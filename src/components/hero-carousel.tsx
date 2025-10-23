@@ -17,7 +17,7 @@ export default function HeroCarousel() {
   }, []);
 
   return (
-    <section className="relative min-h-screen bg-black overflow-hidden" suppressHydrationWarning>
+    <section className="relative h-[60vh] md:h-[70vh] bg-black overflow-hidden" suppressHydrationWarning>
       {/* Image Slides */}
       <div className="absolute inset-0">
         {aboutImages.map((slide, index) => (
@@ -28,7 +28,7 @@ export default function HeroCarousel() {
             }`}
           >
             <div
-              className="w-full h-full bg-cover bg-center bg-no-repeat"
+              className="w-full h-full bg-cover bg-bottom bg-no-repeat"
               style={{ backgroundImage: `url(${slide.image})` }}
             >
               <div className="absolute inset-0 bg-black/40" />
@@ -37,15 +37,15 @@ export default function HeroCarousel() {
         ))}
       </div>
 
-      {/* Centered Logo */}
-      <div className="relative z-10 flex items-center justify-center min-h-screen px-4 top-[50%] translate-y-[-17%] pl-[6%]">
+      {/* Centered Logo
+      <div className="relative z-10 flex items-center justify-center min-h-screen px-4">
         <img 
           key={language}
           src={language === 'en' ? logos[0].logoEn : logos[0].logoMn}
           alt="Grand National Orchestra of Mongolia"
           className="max-w-md w-full h-auto object-contain transition-opacity duration-500"
         />
-      </div>
+      </div> */}
     </section>
   );
 }
