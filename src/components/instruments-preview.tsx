@@ -1,15 +1,39 @@
 'use client';
 
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { instruments } from '@/data/instruments';
 import { useLanguage } from '@/contexts/language-context';
 import { ArrowRight } from 'lucide-react';
 
+// Component for cycling through images
+function InstrumentImage({ images, alt }: { images: string[]; alt: string }) {
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  useEffect(() => {
+    if (images.length > 1) {
+      const interval = setInterval(() => {
+        setCurrentImageIndex((prev) => (prev + 1) % images.length);
+      }, 5000); // Change image every 5 seconds
+
+      return () => clearInterval(interval);
+    }
+  }, [images.length]);
+
+  return (
+    <img
+      src={images[currentImageIndex]}
+      alt={alt}
+      className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
+    />
+  );
+}
+
 export default function InstrumentsPreview() {
   const { t, language } = useLanguage();
 
   // Show first 3 instruments as a preview
-  const previewInstruments = instruments.slice(0, 3);
+  const previewInstruments = instruments.slice(0, 4);
 
   return (
     <section className="py-20 bg-black">
@@ -25,17 +49,17 @@ export default function InstrumentsPreview() {
         </div>
 
         {/* Instruments Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
           {previewInstruments.map((instrument) => (
-            <div
+            <Link
               key={instrument.id}
-              className="group bg-card border border-gold/20 rounded-lg shadow-2xl overflow-hidden hover:shadow-gold/20 transition-all duration-300 transform hover:-translate-y-2 hover:border-gold/40"
+              href="/music-instruments"
+              className="group relative overflow-hidden rounded-lg bg-card shadow-2xl transition-all duration-500 hover:shadow-[0_0_30px_rgba(212,175,55,0.5)] cursor-pointer"
             >
-              <div className="relative h-48">
-                <img
-                  src={instrument.image}
+              <div className="relative h-96 bg-black">
+                <InstrumentImage
+                  images={instrument.image}
                   alt={language === 'en' ? instrument.nameEn : instrument.nameMn}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 <div className="absolute bottom-4 left-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
@@ -47,20 +71,7 @@ export default function InstrumentsPreview() {
                   </p>
                 </div>
               </div>
-              <div className="p-6">
-                <h3 className="text-lg font-bold text-theme mb-2 group-hover:text-burgundy transition-colors duration-200">
-                  {language === 'en' ? instrument.nameEn : instrument.nameMn}
-                </h3>
-                <p className="text-theme/70 mb-4 text-sm">
-                  {language === 'en' ? instrument.descriptionEn : instrument.descriptionMn}
-                </p>
-                <div className="flex items-center justify-between">
-                  <span className="text-xs text-theme/50 capitalize">
-                    {t(`instruments.category.${instrument.category.toLowerCase()}`)}
-                  </span>
-                </div>
-              </div>
-            </div>
+            </Link>
           ))}
         </div>
 
