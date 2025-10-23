@@ -38,7 +38,7 @@ export default function HeroCarousel() {
       </div>
 
       {/* Centered Logo */}
-      <div className="relative z-10 flex items-center justify-center min-h-screen px-4">
+      <div className="relative z-10 flex items-center justify-center min-h-screen px-4 top-[50%] translate-y-[-17%] pl-[6%]">
         <img 
           key={language}
           src={language === 'en' ? logos[0].logoEn : logos[0].logoMn}
