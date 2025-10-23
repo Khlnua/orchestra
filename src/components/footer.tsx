@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { Facebook, Twitter, Instagram, Youtube, Mail, Phone, MapPin } from 'lucide-react';
 import { useLanguage } from '@/contexts/language-context';
+import { logos } from '@/data/logos';
 
 export default function Footer() {
   const { t, language } = useLanguage();
@@ -14,15 +15,15 @@ export default function Footer() {
           {/* Logo and Description */}
           <div className="lg:col-span-1">
             <div className="flex items-center space-x-3 mb-6">
-              <div className="w-12 h-12 bg-gold rounded-full flex items-center justify-center">
-                <span className="text-black font-bold text-lg classic-heading">МО</span>
-              </div>
+              <img 
+                key={logos[0].name}
+                src={language === 'en' ? logos[0].logoEn : logos[0].logoMn}
+                alt="Grand National Orchestra of Mongolia"
+                className="h-16 w-auto object-contain"
+              />
               <div className="flex flex-col">
-                <span className="text-2xl font-bold text-gold classic-heading">
-                  {language === 'en' ? 'Mongolian Orchestra' : 'Монгол Оркестр'}
-                </span>
-                <span className="text-sm text-gold-light/80 classic-text">
-                  National Heritage
+                <span className="text-md font-bold text-gold text-center classic-heading">
+                  {language === 'en' ? 'Grand National Orchestra Of Mongolia' : 'Монгол Төрийн Үндэсний Хөгжмийн Их Найрал'}
                 </span>
               </div>
             </div>
