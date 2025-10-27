@@ -131,7 +131,7 @@ export default function InstrumentsPage() {
               className="group relative overflow-hidden rounded-lg bg-card shadow-2xl transition-all duration-500 hover:shadow-[0_0_30px_rgba(212,175,55,0.5)] cursor-pointer flex flex-col lg:flex-row"
             >
               {/* Image Section */}
-              <div className="relative h-16 lg:h-96 lg:w-1/2 flex-shrink-0 bg-black">
+              <div className="relative h-64 sm:h-80 lg:h-96 lg:w-1/2 flex-shrink-0 bg-black">
                 <InstrumentImage 
                   images={instrument.image} 
                   alt={instrument.nameEn} 

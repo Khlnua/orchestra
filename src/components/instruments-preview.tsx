@@ -50,11 +50,15 @@ export default function InstrumentsPreview() {
 
         {/* Instruments Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
-          {previewInstruments.map((instrument) => (
+          {previewInstruments.map((instrument, index) => (
             <Link
               key={instrument.id}
               href="/music-instruments"
-              className="group relative overflow-hidden rounded-lg bg-card shadow-2xl transition-all duration-500 hover:shadow-[0_0_30px_rgba(212,175,55,0.5)] cursor-pointer"
+              className={`group relative overflow-hidden rounded-lg bg-card shadow-2xl transition-all duration-500 hover:shadow-[0_0_30px_rgba(212,175,55,0.5)] cursor-pointer ${
+                index === 0 ? '' : 
+                index === 1 ? 'hidden md:block' : 
+                'hidden lg:block'
+              }`}
             >
               <div className="relative h-96 bg-black">
                 <InstrumentImage
